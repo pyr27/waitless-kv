@@ -1,0 +1,20 @@
+# 생성 원본과 중간 산출물 (연구 서버에만 둔다)
+*.jsonl
+classified_*/
+logs/
+*.out
+backup/
+*.tar.gz
+*.zip
+
+# 모델·데이터
+models/
+datasets/
+math500.jsonl
+
+# 파이썬·환경
+__pycache__/
+*.pyc
+.env
+.venv/
+.ipynb_checkpoints/

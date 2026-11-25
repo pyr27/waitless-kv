@@ -1,0 +1,6 @@
+# 코드 파일 줄바꿈을 LF로 고정한다.
+# 생성 결과의 code_hash가 파일 바이트의 md5라서, 윈도우에서 CRLF로 바뀌면 같은 코드도 해시가 달라진다.
+*.py  text eol=lf
+*.sh  text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
