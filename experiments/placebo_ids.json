@@ -1,0 +1,306 @@
+{
+ "seed": 0,
+ "corpus": "base7 gen_ids",
+ "rule": "NLTK English stopwords (minus but/or/so/then/now/again/no/nor/not), same leading-space (relaxed if none within 1.5x), nearest log-frequency (top5 random)",
+ "placebo_ids": [
+  300,
+  311,
+  323,
+  419,
+  438,
+  458,
+  576,
+  779,
+  979,
+  1008,
+  1055,
+  1091,
+  1246,
+  1265,
+  1513,
+  1558,
+  1694,
+  1817,
+  1852,
+  1925,
+  2009,
+  2461,
+  3432,
+  4329,
+  4814,
+  5577,
+  6252,
+  7941,
+  8278,
+  9547,
+  10694,
+  10967,
+  27653
+ ],
+ "pairs": [
+  {
+   "penalty": "Wait",
+   "penalty_id": 14190,
+   "penalty_count": 42289,
+   "placebo": "Ġand",
+   "placebo_id": 323,
+   "placebo_count": 26480
+  },
+  {
+   "penalty": "ĠWait",
+   "penalty_id": 13824,
+   "penalty_count": 20281,
+   "placebo": "Ġto",
+   "placebo_id": 311,
+   "placebo_count": 28761
+  },
+  {
+   "penalty": "But",
+   "penalty_id": 3983,
+   "penalty_count": 9365,
+   "placebo": "Ġas",
+   "placebo_id": 438,
+   "placebo_count": 8735
+  },
+  {
+   "penalty": "Ġperhaps",
+   "penalty_id": 8365,
+   "penalty_count": 6608,
+   "placebo": "Ġthis",
+   "placebo_id": 419,
+   "placebo_count": 6180
+  },
+  {
+   "penalty": "Ġmaybe",
+   "penalty_id": 7196,
+   "penalty_count": 5902,
+   "placebo": "Ġeach",
+   "placebo_id": 1817,
+   "placebo_count": 7159
+  },
+  {
+   "penalty": "Ġwait",
+   "penalty_id": 3783,
+   "penalty_count": 4922,
+   "placebo": "Ġthan",
+   "placebo_id": 1091,
+   "placebo_count": 3873
+  },
+  {
+   "penalty": "Ġhold",
+   "penalty_id": 3331,
+   "penalty_count": 4674,
+   "placebo": "Ġwhen",
+   "placebo_id": 979,
+   "placebo_count": 3553
+  },
+  {
+   "penalty": "ĠHmm",
+   "penalty_id": 88190,
+   "penalty_count": 3361,
+   "placebo": "ĠThe",
+   "placebo_id": 576,
+   "placebo_count": 3126
+  },
+  {
+   "penalty": "ĠBut",
+   "penalty_id": 1988,
+   "penalty_count": 2758,
+   "placebo": "Ġother",
+   "placebo_id": 1008,
+   "placebo_count": 2256
+  },
+  {
+   "penalty": "Ġactually",
+   "penalty_id": 3520,
+   "penalty_count": 2733,
+   "placebo": "Ġshould",
+   "placebo_id": 1265,
+   "placebo_count": 2334
+  },
+  {
+   "penalty": "Alternatively",
+   "penalty_id": 92014,
+   "penalty_count": 2614,
+   "placebo": "Ġsame",
+   "placebo_id": 1852,
+   "placebo_count": 1994
+  },
+  {
+   "penalty": "Ġcheck",
+   "penalty_id": 1779,
+   "penalty_count": 2228,
+   "placebo": "Ġan",
+   "placebo_id": 458,
+   "placebo_count": 2202
+  },
+  {
+   "penalty": "ĠMaybe",
+   "penalty_id": 10696,
+   "penalty_count": 1341,
+   "placebo": "Ġhow",
+   "placebo_id": 1246,
+   "placebo_count": 1428
+  },
+  {
+   "penalty": "Hmm",
+   "penalty_id": 80022,
+   "penalty_count": 809,
+   "placebo": "For",
+   "placebo_id": 2461,
+   "placebo_count": 665
+  },
+  {
+   "penalty": "ĠOr",
+   "penalty_id": 2521,
+   "penalty_count": 386,
+   "placebo": "Ġdon",
+   "placebo_id": 1513,
+   "placebo_count": 422
+  },
+  {
+   "penalty": "ĠAlternatively",
+   "penalty_id": 38478,
+   "penalty_count": 323,
+   "placebo": "Ġdoes",
+   "placebo_id": 1558,
+   "placebo_count": 266
+  },
+  {
+   "penalty": "ĠActually",
+   "penalty_id": 33763,
+   "penalty_count": 52,
+   "placebo": "Ġhaving",
+   "placebo_id": 3432,
+   "placebo_count": 50
+  },
+  {
+   "penalty": "ĠOh",
+   "penalty_id": 8670,
+   "penalty_count": 41,
+   "placebo": "ĠAll",
+   "placebo_id": 2009,
+   "placebo_count": 32
+  },
+  {
+   "penalty": "ĠSuppose",
+   "penalty_id": 82610,
+   "penalty_count": 30,
+   "placebo": "Ġthemselves",
+   "placebo_id": 5577,
+   "placebo_count": 29
+  },
+  {
+   "penalty": "check",
+   "penalty_id": 2028,
+   "penalty_count": 21,
+   "placebo": "She",
+   "placebo_id": 7941,
+   "placebo_count": 22
+  },
+  {
+   "penalty": "Maybe",
+   "penalty_id": 21390,
+   "penalty_count": 21,
+   "placebo": "own",
+   "placebo_id": 779,
+   "placebo_count": 23
+  },
+  {
+   "penalty": "Hold",
+   "penalty_id": 47427,
+   "penalty_count": 20,
+   "placebo": "each",
+   "placebo_id": 9547,
+   "placebo_count": 21
+  },
+  {
+   "penalty": "Perhaps",
+   "penalty_id": 31476,
+   "penalty_count": 18,
+   "placebo": "On",
+   "placebo_id": 1925,
+   "placebo_count": 16
+  },
+  {
+   "penalty": "Actually",
+   "penalty_id": 52592,
+   "penalty_count": 18,
+   "placebo": "as",
+   "placebo_id": 300,
+   "placebo_count": 18
+  },
+  {
+   "penalty": "Oh",
+   "penalty_id": 11908,
+   "penalty_count": 14,
+   "placebo": "because",
+   "placebo_id": 27653,
+   "placebo_count": 15
+  },
+  {
+   "penalty": "wait",
+   "penalty_id": 11489,
+   "penalty_count": 11,
+   "placebo": "can",
+   "placebo_id": 4814,
+   "placebo_count": 11
+  },
+  {
+   "penalty": "ĠPerhaps",
+   "penalty_id": 18765,
+   "penalty_count": 10,
+   "placebo": "ĠOnly",
+   "placebo_id": 8278,
+   "placebo_count": 11
+  },
+  {
+   "penalty": "ĠHold",
+   "penalty_id": 22749,
+   "penalty_count": 10,
+   "placebo": "ĠHer",
+   "placebo_id": 6252,
+   "placebo_count": 9
+  },
+  {
+   "penalty": "Or",
+   "penalty_id": 2195,
+   "penalty_count": 7,
+   "placebo": "after",
+   "placebo_id": 10694,
+   "placebo_count": 7
+  },
+  {
+   "penalty": "hold",
+   "penalty_id": 6282,
+   "penalty_count": 0,
+   "placebo": "by",
+   "placebo_id": 1694,
+   "placebo_count": 1
+  },
+  {
+   "penalty": "maybe",
+   "penalty_id": 36760,
+   "penalty_count": 0,
+   "placebo": "of",
+   "placebo_id": 1055,
+   "placebo_count": 1
+  },
+  {
+   "penalty": "perhaps",
+   "penalty_id": 65272,
+   "penalty_count": 0,
+   "placebo": "ĠSome",
+   "placebo_id": 4329,
+   "placebo_count": 1
+  },
+  {
+   "penalty": "actually",
+   "penalty_id": 73028,
+   "penalty_count": 0,
+   "placebo": "ĠWhere",
+   "placebo_id": 10967,
+   "placebo_count": 1
+  }
+ ]
+}
