@@ -1,4 +1,4 @@
-# 생성 원본과 중간 산출물 (연구 서버에만 둔다)
+# 생성 원본과 중간 산출물
 *.jsonl
 classified_*/
 logs/
@@ -18,3 +18,4 @@ __pycache__/
 .env
 .venv/
 .ipynb_checkpoints/
+.DS_Store

@@ -1,0 +1,50 @@
+[
+ {
+  "method": "full",
+  "budget": 0,
+  "recent": 64,
+  "penalty_lambda": 8.0,
+  "n": 100,
+  "finished": 86,
+  "collapse_early": 6,
+  "rereason_collapse": 0,
+  "rereason": 3,
+  "other": 5,
+  "nonterm": 14,
+  "rereason_frac": 0.21428571428571427,
+  "collapse_frac": 0.42857142857142855,
+  "entries_median": 0.0
+ },
+ {
+  "method": "h2o",
+  "budget": 128,
+  "recent": 64,
+  "penalty_lambda": 8.0,
+  "n": 100,
+  "finished": 72,
+  "collapse_early": 6,
+  "rereason_collapse": 0,
+  "rereason": 4,
+  "other": 18,
+  "nonterm": 28,
+  "rereason_frac": 0.14285714285714285,
+  "collapse_frac": 0.21428571428571427,
+  "entries_median": 0.0
+ },
+ {
+  "method": "random",
+  "budget": 128,
+  "recent": 64,
+  "penalty_lambda": 8.0,
+  "n": 100,
+  "finished": 53,
+  "collapse_early": 19,
+  "rereason_collapse": 0,
+  "rereason": 1,
+  "other": 27,
+  "nonterm": 47,
+  "rereason_frac": 0.02127659574468085,
+  "collapse_frac": 0.40425531914893614,
+  "entries_median": 0.0
+ }
+]
