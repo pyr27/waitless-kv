@@ -4,7 +4,7 @@
 - 상태: λ=1, λ=2의 12개 조건 모두 반영 (seed 42)
 - 설정: R1-Distill-Qwen-1.5B, MATH-500 Pilot-100, 상한 8192 토큰, recent 64, temperature 0.6 / top-p 0.95
 - 새로 돌린 셀: H2O·Random × 예산 256·512 × λ 1·2 = 8셀. 예산 128과 무압축은 H4 때 만든 셀을 그대로 썼다.
-- 분석 코드: `analysis/h4_compare.py`(짝 비교), `analysis/h5_effect.py`(무압축 대비 감소량)
+- 분석 코드: `analysis/h4_penalty_compare.py`(짝 비교), `analysis/h5_excess_rescue.py`(무압축 대비 감소량)
 - 원자료(서버): `reports/H5/h4_compare_h5.txt`, `h4_compare_h5_graded.txt`, `h5_effect_8cell.txt`
 
 ## 1. 가설과 판정
@@ -102,10 +102,10 @@
 - seed 하나(42), 100문항이다. Random 512가 λ=2에서 무압축보다 낮게 나온 것(17 대 23)은 오차 범위 안일 수 있다.
 - 예산 256·512는 λ=1, 2만 돌렸다. λ=0.5와 4에서의 모습은 모른다.
 - Random 128에서 효과가 약한 이유는 이 문서에서 확인하지 않았다.
-- `h5_effect.py`가 함께 출력하는 G1/G2 구제율은 문항 난이도가 섞여 있어 근거로 쓰지 않았다.
+- `h5_excess_rescue.py`가 함께 출력하는 G1/G2 구제율은 문항 난이도가 섞여 있어 근거로 쓰지 않았다.
 - 무압축 대비 감소 차이(5절)와 순위 상관(6절)은 조건 수가 적어 서술용이다.
 
 ## 8. 남은 일
 
-- seed 43으로 예산 256·512 재현
+- seed 43으로 예산 256·512 재현 (예산 128의 λ=2는 `results/h6/seed43/`에 재현 결과가 있다)
 - Random 128의 남은 미종료 판독
