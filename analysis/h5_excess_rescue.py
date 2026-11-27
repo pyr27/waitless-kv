@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-h5_effect.py — H5 분석 + 교수님 요청(A6): eviction이 늘린 미종료를 페널티가 얼마나 되돌리나
+h5_excess_rescue.py — H5 분석 + 교수님 요청(A6): eviction이 늘린 미종료를 페널티가 얼마나 되돌리나
 
 조건(기법×예산)·λ마다, 무압축(full)과 같은 문항끼리 묶어서:
   초과분      = 그 조건 λ=0 미종료 − full λ=0 미종료   (eviction이 더 만든 미종료)
@@ -11,7 +11,7 @@ h5_effect.py — H5 분석 + 교수님 요청(A6): eviction이 늘린 미종료�
 그리고 λ마다 조건들 사이에서 초과분과 감소(조건)의 순위 상관(Spearman)을 낸다.
 
 실행 (master, json만 읽음):
-  /data/debora1628/anaconda3/envs/laat/bin/python /data/debora1628/h2kv/h5_effect.py
+  /data/debora1628/anaconda3/envs/laat/bin/python /data/debora1628/h2kv/h5_excess_rescue.py
 환경변수: BASE(λ=0 폴더, 기본 base7) · LAMS(λ 셀 폴더, 기본 results/nonterm) · OUT
 """
 import glob

@@ -1,0 +1,8 @@
+cond,n,nonterm,collapse,rethink_wait,rethink_silent,other,rethink_wait_share,entries_per_1k_nonterm,entries_per_1k_finished,silent_paras_nonterm,silent_paras_finished,tail_reexam_1k_nonterm,tail_silent_1k_nonterm,nonterm_answer_seen,after_evict_frac_nonterm
+full,100,49,12,26,5,6,0.531,18.67,12.87,17.43,4.27,14.41,2.38,10,
+h2o_b128,100,79,9,35,22,13,0.443,12.41,12.02,22.94,10.52,5.97,2.57,22,0.99
+random_b128,100,81,14,40,13,14,0.494,14.63,8.31,19.98,6.58,7.48,2.57,36,0.99
+h2o_b256,100,79,8,46,12,13,0.582,14.5,11.99,19.62,8.1,6.23,2.53,18,0.99
+random_b256,100,65,9,36,7,13,0.554,15.74,10.76,17.52,4.31,8.92,2.58,24,0.99
+h2o_b512,100,73,5,47,7,14,0.644,16.08,10.86,16.37,3.26,7.45,2.29,20,0.97
+random_b512,100,65,9,39,7,10,0.6,20.7,10.42,15.86,4.57,12.43,2.67,19,0.98
