@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-h4_compare.py — H4 짝 비교: λ 셀 vs λ=0 기준선 (같은 문항끼리)
+h4_penalty_compare.py — H4 짝 비교: λ 셀 vs λ=0 기준선 (같은 문항끼리)
 
 조건(기법×예산)과 λ마다
   미종료율 (상한 8192와 4096 두 기준), b/c, McNemar 단측 p
@@ -13,7 +13,7 @@ h4_compare.py — H4 짝 비교: λ 셀 vs λ=0 기준선 (같은 문항끼리)
   LAMS=/data/debora1628/h2kv/results/nonterm      # λ 셀 jsonl 폴더 (__lam 붙은 것만 읽음)
   CLS0=/data/debora1628/h2kv/classified_base7     # λ=0 classified (없으면 진입 열 생략)
   CLSL=/data/debora1628/h2kv/classified_lam       # λ 셀 classified (없으면 진입 열 생략)
-  python h4_compare.py
+  python h4_penalty_compare.py
 """
 import os, glob, json, math
 from collections import defaultdict

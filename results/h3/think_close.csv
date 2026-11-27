@@ -1,0 +1,7 @@
+seed,cond,n,think_closed_lam0,think_closed_lam2,unclosed_to_closed,closed_to_unclosed,p_mcnemar_1s,rescued,stuck,level_med_rescued,level_med_stuck,entries_1k_lam0_rescued,entries_1k_lam0_stuck,p_rescued_gt_stuck,p_rescued_gt_stuck_L1to4,entries_1k_lam2_rescued,entries_1k_lam2_stuck,close_pos_med_rescued
+42,full,100,51,77,30,4,3.1e-06,30,19,4.0,5,17.27,13.92,0.027,0.091,5.97,3.17,2554.5
+42,h2o_b128,100,28,69,42,1,5.0e-12,42,30,3.5,4.5,11.84,9.64,0.036,0.328,4.95,3.17,5120.5
+42,random_b128,100,33,82,50,1,2.3e-14,50,17,4.0,5,14.47,10.01,0.002,0.015,3.84,2.93,2150.5
+43,full,100,42,76,37,3,9.7e-09,37,21,4,5,17.33,15.75,0.3,0.578,4.41,3.17,2568
+43,h2o_b128,100,22,67,45,0,2.8e-14,45,33,3,5,12.08,10.38,0.026,0.037,4.29,3.54,4807
+43,random_b128,100,36,85,49,0,1.8e-15,49,15,4,5,13.18,9.89,0.001,0.013,3.19,2.69,1665
