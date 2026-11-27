@@ -113,9 +113,9 @@ def main():
         print(f"  λ={lam:g}: 조건 {len(xs)}개, Spearman ρ = {spearman(list(xs), list(ys)):+.2f}")
     json.dump(rows, open(OUT, "w"), ensure_ascii=False, indent=1)
     print(f"\n저장: {OUT}")
-    print("[읽는 법] G1 구제율 > G2 구제율 → 페널티는 eviction이 만든 미종료를 특히 잘 되돌린다.")
+    print("[읽는 법] G1/G2 구제율은 참고용이다. 두 집단의 문항 난이도가 달라 근거로 쓰지 않는다.")
     print("          차이 = 감소(조건) − 감소(full) > 0 → 같은 λ에서 eviction 조건이 더 많이 줄었다.")
-    print("          ρ > 0 → eviction이 미종료를 많이 늘린 조건일수록 페널티가 더 많이 줄인다 (H5 수정안).")
+    print("          ρ > 0 이면 eviction이 미종료를 많이 늘린 조건일수록 페널티가 더 많이 줄인다는 뜻. 실제로는 λ=1, 2에서 음수라 이 문장은 버렸다.")
 
 
 if __name__ == "__main__":
