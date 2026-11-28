@@ -1,0 +1,3 @@
+cond,lam,sets,A_finished,A_n,B_finished,B_n,odds_ratio,p_one_sided
+h2o_b128,2.0,pilot+c1,45,62,28,93,5.69,7e-06
+random_b128,2.0,pilot+c1,27,66,17,90,2.333,0.028374
