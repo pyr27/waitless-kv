@@ -1,0 +1,4 @@
+check,mode,prompt,max_new_tokens,n,nonterm_base,nonterm_check,nonterm_base_only,nonterm_check_only,p_nonterm_two_sided,acc_base,acc_check,correct_base_only,correct_check_only,p_acc_two_sided,finished_len_median,finished_over_8192
+check__hf__ours__max8192__seed42,hf,ours,8192,100,49,48,16,15,1.0,45,47,13,15,0.851,4722.0,0
+check__ours__deepseek__max8192__seed42,ours,deepseek,8192,100,49,56,14,21,0.311,45,45,12,12,1.0,3610.5,0
+check__ours__ours__max32768__seed42,ours,ours,32768,100,49,20,29,0,3.73e-09,45,54,2,11,0.0225,5619.5,29
