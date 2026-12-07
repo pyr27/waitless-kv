@@ -1,0 +1,4 @@
+cond,lam,seed,nonterm0,nonterm,improved,worsened,p_nonterm,acc0,acc,acc_diff,ci_lo,ci_hi,think_nonterm,answer_nonterm,same_text_as_lam16
+full,inf,42,49,14,37,2,1.42e-09,45,51,6.0,-2.8,14.6,14,0,100
+h2o_b128,inf,42,79,29,50,0,8.88e-16,20,35,15.0,7.2,22.8,16,13,100
+random_b128,inf,42,81,49,32,0,2.33e-10,29,29,0.0,-8.9,8.9,6,43,100
