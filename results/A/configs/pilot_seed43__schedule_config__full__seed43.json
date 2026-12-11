@@ -1,0 +1,10 @@
+{
+ "schedule": "linear",
+ "step": 0.25,
+ "max": 8.0,
+ "n_penalty_ids": 33,
+ "code_hash": "51bd4ac1d8",
+ "method": "full",
+ "budget": 0,
+ "seed": 43
+}

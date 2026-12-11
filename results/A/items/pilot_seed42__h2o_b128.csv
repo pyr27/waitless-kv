@@ -1,0 +1,101 @@
+unique_id,level,nonterm,think_closed,correct,n_gen,n_pen_tokens,lam_mean,lam_max,extracted_answer,gt_answer
+test/algebra/2584.json,3,0,1,0,4809,17,2.861,4.25,\dfrac{13}{3},\frac{14}{3}
+test/geometry/248.json,2,0,1,1,1524,11,1.989,2.75,5,5
+test/intermediate_algebra/134.json,1,0,1,1,2415,16,2.464,4.0,-50,-50
+test/intermediate_algebra/1000.json,3,1,1,0,8192,17,3.265,4.25,1,3
+test/counting_and_probability/525.json,5,0,1,1,6057,19,3.689,4.75,144,144
+test/prealgebra/1840.json,2,0,1,1,2716,15,2.274,3.75,78,78
+test/counting_and_probability/119.json,4,1,1,0,8192,18,2.581,4.5,\text{Does not exist},-125
+test/geometry/178.json,3,0,1,1,2300,11,2.069,2.75,2,2
+test/precalculus/285.json,2,1,1,0,8192,16,3.215,4.0,4,6
+test/algebra/187.json,4,0,1,1,2397,16,2.467,4.0,3,3
+test/algebra/769.json,3,0,1,1,2302,15,2.039,3.75,11,11
+test/intermediate_algebra/1247.json,3,1,0,0,8192,14,2.745,3.5,,-256
+test/prealgebra/1233.json,4,0,1,0,1574,9,1.349,2.25,20\%,10
+test/counting_and_probability/1114.json,4,0,1,1,4359,18,3.041,4.5,\dfrac{11}{36},\frac{11}{36}
+test/algebra/1004.json,1,0,1,1,2749,10,1.871,2.5,4,4
+test/prealgebra/192.json,1,0,1,1,1478,8,1.347,2.0,2,2
+test/prealgebra/307.json,1,0,1,1,1175,9,1.117,2.25,240,240
+test/algebra/892.json,5,1,0,0,8192,16,2.617,4.0,,2
+test/prealgebra/1646.json,5,1,0,0,8192,13,2.087,3.25,,80
+test/intermediate_algebra/558.json,5,1,0,0,8192,18,3.435,4.5,,"(3,4]"
+test/prealgebra/1804.json,3,1,1,0,8192,19,4.037,4.75,2,29
+test/intermediate_algebra/515.json,2,0,1,1,2261,15,2.084,3.75,\frac{4}{3},\frac43
+test/intermediate_algebra/894.json,3,1,0,0,8192,19,3.154,4.75,,2
+test/precalculus/44.json,5,1,0,0,8192,20,3.455,5.0,,120^\circ
+test/algebra/2058.json,4,1,1,0,8192,15,3.209,3.75,1,13
+test/algebra/2593.json,2,0,1,1,5429,23,4.315,5.75,8000,8000
+test/counting_and_probability/1060.json,2,0,1,0,3849,19,2.854,4.75,1386,1260
+test/algebra/2157.json,2,0,1,1,2987,16,2.985,4.0,2,2
+test/number_theory/753.json,4,0,1,0,7000,18,3.818,4.5,3,13
+test/prealgebra/1686.json,3,0,1,1,3925,14,1.848,3.5,4,4
+test/counting_and_probability/159.json,5,0,1,0,6262,19,3.008,4.75,(5!)^3,28800
+test/algebra/988.json,1,0,1,1,2164,15,2.267,3.75,11,11
+test/intermediate_algebra/964.json,5,1,1,1,8192,15,2.597,3.75,1,1
+test/algebra/2570.json,4,0,1,0,5319,20,3.731,5.0,2772,2107
+test/algebra/478.json,1,0,1,1,1397,8,1.203,2.0,65,65
+test/counting_and_probability/181.json,5,0,1,0,4113,16,2.935,4.0,11,19
+test/algebra/841.json,1,0,1,0,4271,14,2.396,3.5,996,350
+test/algebra/351.json,3,0,1,1,2570,10,1.597,2.5,2,2
+test/geometry/65.json,3,1,0,0,8192,19,3.919,4.75,,30^\circ
+test/algebra/733.json,5,1,1,0,8192,10,1.796,2.5,2,6
+test/intermediate_algebra/2196.json,5,1,0,0,8192,17,2.795,4.25,,\frac{1}{4}
+test/number_theory/1201.json,3,0,1,1,3796,15,2.524,3.75,1,1
+test/prealgebra/378.json,4,0,1,0,3349,15,2.785,3.75,8,10
+test/algebra/2102.json,3,0,1,0,6021,23,4.238,5.75,88,56
+test/algebra/907.json,4,0,1,1,1675,8,1.577,2.0,2,2
+test/number_theory/89.json,3,0,1,0,4971,17,3.288,4.25,400,900
+test/counting_and_probability/71.json,3,0,1,1,1755,9,1.39,2.25,3,3
+test/prealgebra/1251.json,5,1,1,0,8192,22,4.558,5.5,4,8
+test/algebra/694.json,3,0,1,0,6141,21,3.946,5.25,100,16
+test/algebra/524.json,2,0,1,1,2586,15,2.318,3.75,4005,4005
+test/number_theory/533.json,4,1,0,0,8192,20,4.125,5.0,,1030
+test/algebra/346.json,2,0,1,1,2179,12,1.75,3.0,7,7
+test/prealgebra/1834.json,4,0,1,1,941,6,1.253,1.5,\sqrt{53},\sqrt{53}
+test/algebra/1184.json,4,1,0,0,8192,15,2.932,3.75,,129
+test/intermediate_algebra/960.json,5,1,0,0,8192,14,2.934,3.5,,\frac{17}{21}
+test/algebra/2486.json,5,0,1,0,6747,17,3.555,4.25,"(-\infty, 1]","\left(\frac{3}{5},\frac{8}{3}\right]"
+test/precalculus/881.json,4,0,1,0,6935,16,3.278,4.0,\mathbf{a} \times \mathbf{b} + \mathbf{a} \times \mathbf{c} - \mathbf{b} \times \mathbf{c},\begin{pmatrix} -18 \\ -49 \\ 96 \end{pmatrix}
+test/geometry/1097.json,4,0,1,0,1766,11,1.85,2.75,81,63
+test/algebra/1842.json,2,0,1,0,2870,16,2.989,4.0,\dfrac{70}{15},49
+test/number_theory/911.json,4,1,1,0,8192,16,3.362,4.0,4,3
+test/intermediate_algebra/2152.json,5,1,1,0,8192,15,2.685,3.75,1,0
+test/intermediate_algebra/117.json,5,1,0,0,8192,13,2.146,3.25,,15
+test/algebra/2176.json,5,0,1,1,6350,12,2.095,3.0,3,3
+test/number_theory/483.json,4,0,1,0,5872,16,2.369,4.0,2,3
+test/intermediate_algebra/1572.json,2,0,1,1,2110,7,1.055,1.75,5,5
+test/algebra/1547.json,3,0,1,0,4459,14,2.241,3.5,-4r^2 + 6r - 6,6r^2-4r-24
+test/intermediate_algebra/1166.json,5,1,0,0,8192,19,3.738,4.75,,100
+test/prealgebra/1353.json,5,1,1,0,8192,20,4.148,5.0,6,4
+test/precalculus/96.json,3,0,1,1,2070,6,0.987,1.5,\dfrac{7}{4},\frac{7}{4}
+test/intermediate_algebra/1405.json,4,1,1,0,8192,18,3.13,4.5,4,16 \sqrt{3}
+test/geometry/106.json,2,0,1,1,1925,14,2.381,3.5,31,31
+test/intermediate_algebra/955.json,5,1,1,0,8192,17,3.445,4.25,10,17
+test/geometry/846.json,2,1,0,0,8192,18,2.974,4.5,,90^\circ
+test/intermediate_algebra/1111.json,5,1,0,0,8192,17,2.776,4.25,,\frac{20000}{\pi}
+test/prealgebra/2066.json,5,0,1,0,4524,20,3.443,5.0,0,22
+test/algebra/2277.json,5,0,1,0,7055,19,3.492,4.75,3,0
+test/prealgebra/1991.json,4,0,1,0,7471,19,3.548,4.75,Ian,\text{Navin}
+test/intermediate_algebra/1797.json,4,1,0,0,8192,13,2.455,3.25,,2 \sqrt{5}
+test/prealgebra/65.json,2,0,1,1,1863,11,1.633,2.75,6,6
+test/precalculus/145.json,4,1,0,0,8192,18,3.501,4.5,,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix}
+test/algebra/2743.json,2,0,1,0,1805,12,1.747,3.0,28,29
+test/intermediate_algebra/1014.json,3,1,0,0,8192,19,3.565,4.75,,50
+test/prealgebra/2037.json,4,0,1,0,2890,19,3.013,4.75,1500,550
+test/algebra/1343.json,4,0,1,0,1458,16,2.217,4.0,8,256
+test/algebra/668.json,4,0,1,1,1628,15,2.332,3.75,45,45
+test/algebra/2430.json,4,1,1,0,8192,20,3.7,5.0,\dfrac{1}{2},8
+test/number_theory/13.json,5,0,1,0,6952,22,4.162,5.5,1,64
+test/number_theory/459.json,3,0,1,0,4171,21,3.858,5.25,\frac{633}{40},\frac{639}{40}
+test/counting_and_probability/190.json,2,0,1,1,1954,13,1.849,3.25,6,6
+test/algebra/824.json,4,1,1,0,8192,14,2.848,3.5,10,12
+test/number_theory/72.json,4,0,1,1,2181,14,1.909,3.5,121,121
+test/precalculus/703.json,5,1,1,0,8192,17,3.512,4.25,0,8 \pi
+test/prealgebra/1114.json,2,0,1,0,2637,14,2.462,3.5,9,15\mbox{ cm}^2
+test/prealgebra/846.json,3,0,1,0,4415,20,3.483,5.0,80,84
+test/algebra/2470.json,1,0,1,0,2873,18,3.109,4.5,165.25,137 \frac{1}{2}
+test/intermediate_algebra/1279.json,5,1,0,0,8192,16,2.838,4.0,,\frac{2}{1005}
+test/counting_and_probability/199.json,2,1,0,0,8192,16,2.713,4.0,,13
+test/prealgebra/1128.json,5,0,1,0,4336,11,2.127,2.75,24,64
+test/precalculus/356.json,3,0,1,1,2529,9,1.635,2.25,y = -2x,y = -2x
+test/algebra/2779.json,5,0,1,0,4498,13,2.386,3.25,17,20
