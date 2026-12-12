@@ -40,7 +40,36 @@ case "${JOB:-}" in
     for c in h2o_b256_r64 h2o_b512_r64 random_b256_r64 random_b512_r64; do
       for L in 1 2; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__lam${L}__seed42.jsonl"); done
     done ;;
-  *) echo "[CHAIN] JOB 을 placebo | seed43 | h5 중 하나로 주세요"; exit 1 ;;
+  supp)      # 보완 1: full 32k λ=2 (100문항) → seed 43으로 H5 b256·b512 × λ 0·2
+    OUT=$H/results/supp
+    RUN="python run_nonterm.py $COMMON --out_dir $OUT --tasks 42:full:0 --max_new_tokens 32768 --penalty_lambda 2 || exit 1; for T in 43:random:256 43:h2o:256 43:random:512 43:h2o:512; do python run_nonterm.py $COMMON --out_dir $OUT --tasks \$T || exit 1; python run_nonterm.py $COMMON --out_dir $OUT --tasks \$T --penalty_lambda 2 || exit 1; done"
+    EXPECT+=("$OUT/${STEM}__full__max32768__t0.6p0.95__lam2__seed42.jsonl")
+    for c in h2o_b256_r64 h2o_b512_r64 random_b256_r64 random_b512_r64; do
+      EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed43.jsonl" "$OUT/${STEM}__${c}__${DEC}__lam2__seed43.jsonl")
+    done ;;
+  h6s43)     # 보완 2: seed 43으로 full·H2O b128·Random b128 × λ 4·8·16
+    OUT=$H/results/supp
+    RUN="for L in 4 8 16; do python run_nonterm.py $COMMON --out_dir $OUT --tasks 43:full:0,43:h2o:128,43:random:128 --penalty_lambda \$L || exit 1; done"
+    for c in full h2o_b128_r64 random_b128_r64; do
+      for L in 4 8 16; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__lam${L}__seed43.jsonl"); done
+    done ;;
+  ban)       # 보완 3: 망설임 토큰 사실상 금지(λ=1000), seed 42, full·H2O b128·Random b128
+    OUT=$H/results/supp
+    RUN="python run_nonterm.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128,42:random:128 --penalty_lambda 1000"
+    for c in full h2o_b128_r64 random_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__lam1000__seed42.jsonl"); done ;;
+  schedA)    # 점증 페널티 A: λ = min(0.25 × 지금까지 나온 망설임 수, 8), seed 42, 무압축·H2O b128
+    OUT=$H/results/schedule_linear
+    RUN="SCHEDULE=linear python run_schedule.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128"
+    for c in full h2o_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed42.jsonl"); done ;;
+  schedB)    # 적응 페널티 B: 망설임이 1등일 때만 λ = min(1등 − 2등 + 0.5, 8), seed 42, 무압축·H2O b128
+    OUT=$H/results/schedule_margin
+    RUN="SCHEDULE=margin python run_schedule.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128"
+    for c in full h2o_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed42.jsonl"); done ;;
+  schedC)    # 적응 페널티 C: 망설임 확률 합 P > 0.1 일 때만 P 를 0.1 로 낮추는 최소 λ, seed 42, 무압축·H2O b128
+    OUT=$H/results/schedule_prob
+    RUN="SCHEDULE=prob SCH_TAU=0.1 python run_schedule.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128"
+    for c in full h2o_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed42.jsonl"); done ;;
+  *) echo "[CHAIN] JOB 을 placebo | seed43 | h5 | supp | h6s43 | ban | schedA | schedB | schedC 중 하나로 주세요"; exit 1 ;;
 esac
 mkdir -p "$OUT"
 
