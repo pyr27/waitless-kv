@@ -1,140 +1,107 @@
 # WaitLess
 
-# KV cache eviction 하에서 망설임 토큰 로짓 페널티로 미종료 감소시키기
+**English** | [한국어](README.ko.md)
 
-ENC Lab 자유주제 연구 · 김나연, 박예림 · 비공개 저장소
+**Stop reasoning LLMs from looping under KV cache eviction: a training-free logit penalty on hesitation tokens.**
 
-## 한 줄 요약
+Under KV cache eviction, reasoning models often fail to finish: they keep re-checking finished steps with "Wait", "Hmm", ... until they hit the generation limit. We show that almost all of these failures start with a hesitation token, and that subtracting a constant from the logits of 33 hesitation tokens at every decoding step cuts them sharply, with no training, no extra memory and no accuracy loss.
 
-KV cache를 압축(eviction)하면 reasoning 모델이 답을 내지 못한 채 생성을 멈추지 못하는 일(미종료)이 크게 늘어난다.
-우리는 이 미종료의 대부분이 "Wait" 같은 망설임 토큰으로 이미 끝난 추론을 다시 검토하며 시작된다는 것을 보이고, 추가 연산 없이 그 토큰들의 로짓만 조금 낮추는 페널티로 재추론 진입을 막아 미종료를 줄인다.
+김나연 (na495), 박예림 (pyr27) · Kyung Hee University, ENC Lab
 
-## 왜 이 문제인가
+## Key results
 
-- 온디바이스처럼 메모리가 정해진 환경에서는 KV cache를 줄이는 eviction(H2O, Random 등)을 쓴다.
-- reasoning 모델은 eviction이 걸리면 생각을 끝내지 못하고 생성 상한까지 가는 경우가 크게 늘어난다. 답이 없으니 그 문항은 그냥 틀린다.
-- 별도의 조기 종료 장치는 추가 연산이 들고, 이미 압축으로 아끼려던 비용을 다시 쓰게 된다. 로짓 페널티는 디코딩 한 줄로 끝나서 비용이 0이다.
+DeepSeek-R1-Distill-Qwen-1.5B, 100 MATH-500 problems, generation limit 8,192 tokens. Numbers are counts out of 100. *Non-termination* = the generation hits the limit without finishing.
 
-## 가설과 현재 상태
+| Condition  | Non-termination λ=0 → 2 (seed 42) | Non-termination λ=0 → 2 (seed 43) | Accuracy λ=0 → 2 (seed 42) | Generated tokens |
+| ---------- | --------------------------------- | --------------------------------- | -------------------------- | ---------------- |
+| Full cache | 49 → 23                           | 60 → 25                           | 45 → 54                    | −32%             |
+| H2O 128    | 79 → 44                           | 81 → 48                           | 20 → 30                    | −23%             |
+| H2O 256    | 79 → 38                           | 78 → 37                           | 30 → 41                    | −25%             |
+| H2O 512    | 73 → 31                           | 73 → 26                           | 31 → 43                    | −31%             |
+| Random 128 | 81 → 58                           | 77 → 59                           | 29 → 29                    | −16%             |
+| Random 256 | 65 → 33                           | 65 → 29                           | 33 → 45                    | −26%             |
+| Random 512 | 65 → 17                           | 61 → 24                           | 42 → 55                    | −39%             |
 
-| ID  | 가설                                                                                                   | 담당   | 상태      |
-| --- | ------------------------------------------------------------------------------------------------------ | ------ | --------- |
-| H1  | eviction은 무압축 대비 미종료율을 높인다                                                               | 김나연 | 검증 완료 |
-| H2  | eviction 하 미종료의 50% 이상은 망설임 토큰을 계기로 한 재추론형이다                                   | 박예림 | 검증 완료 |
-| H3  | 재추론 진입 지점에서 망설임 토큰과 다른 후보의 로짓 차이가 작아, 약한 페널티로 진입을 줄일 수 있다     | 김나연 | 지지      |
-| H4  | 페널티는 λ=0 대비 재추론 진입과 미종료를 줄이고, 정답률은 떨어뜨리지 않는다                            | 박예림 | 검증 완료 |
-| H5  | 페널티 효과는 eviction 기법(H2O·Random)과 예산에 관계없이 나타나며, 효과 크기는 각 조건에서 미종료 중 재추론형이 차지하는 비중에 비례한다 | 박예림 | 부분 지지 |
-| H6  | λ를 키우면 미종료는 줄다가 λ=4~8에서 멈추고, 정답률을 지키며 미종료를 줄이는 약한 λ 구간(λ=1~2)이 있다 | 김나연 | 지지      |
+- **Eviction increases non-termination**: 49 (full cache) → 65–81 under eviction (paired McNemar, p ≤ 0.001).
+- **The penalty reduces it everywhere**: with λ=2, non-termination drops in all 7 conditions for both seeds (seed 42 p ≤ 0.0012, seed 43 p < 0.0001), and accuracy never drops.
+- **It does not depend on the eviction method**: it also works with Random eviction, which computes no attention scores.
 
-H5는 두 부분으로 나눠 판정했다. 앞 절(기법과 예산에 관계없이 나타난다)은 12개 조건 모두에서 미종료가 줄어 지지된다. 뒤 절(효과 크기가 재추론형 비중에 비례한다)은 확인하지 못했다. H2에서 재추론형 비중이 모든 조건에서 98~100%로 같게 나와, 비중이 다른 조건끼리 비교할 수 없었기 때문이다. 뒤 절 대신 "eviction이 무압축보다 더 만든 미종료(초과분)가 클수록 페널티가 더 많이 줄인다"를 결과를 본 뒤에 살펴봤으나, 초과분과 감소량의 순위 상관이 반대 방향으로 나왔다(λ=1 ρ=−0.62, λ=2 ρ=−0.53). 이 문장은 가설로 쓰지 않는다. 근거는 [`results/h5/h5_results.md`](results/h5/h5_results.md)에 있다.
+## What we found
 
-## 실험 설정
+1. **Cause.** 98–100% of non-terminating generations under eviction (442 cases) start with a hesitation token that re-opens a finished step. Only 3 collapse into repetition from the start.
+2. **Why a small penalty is enough.** At these points the hesitation token leads the best non-hesitation token by only 1.00–1.88 logits (median), but leads `</think>` by 19–22. A penalty of λ=2 flips the top choice in 50–74% of entries without forcing the model to stop thinking.
+3. **It must be hesitation tokens.** The same λ=2 on 33 frequency-matched function words does not reduce non-termination (full 49 → 57, H2O 128 79 → 82).
+4. **Strength.** The effect starts at λ=1–2 and saturates at λ=4–8. Banning the 33 tokens outright (λ=∞) is identical to λ=16.
+5. **Adaptive penalties (preliminary).** Rules that lower hesitation probability regardless of rank match or beat fixed λ=2; rules that act only when hesitation is ranked first, or only on low-probability hesitation, are weaker (table below). A linear schedule λ = min(0.25k, 8), where k is the number of hesitation tokens so far, reduces non-termination vs. fixed λ=2 on 300 problems (full 72 → 58, p = 0.043; H2O 128 130 → 104, p = 0.0005) with the same number of correct answers (160 → 161, 92 → 102).
+6. **What remains.** After the penalty, the remaining failures are mostly *answer-stage* loops: the model closes `</think>` but keeps repeating its answer. Stopping at the first completed `\boxed{}` would cut Random 128 (λ=2) from 58 to 25 non-terminations (simulation on existing generations).
 
-| 항목        | 값                                                                                                                                                         |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 모델        | DeepSeek-R1-Distill-Qwen-1.5B (bf16, eager attention)                                                                                                      |
-| 데이터      | MATH-500 중 100문항 (`unique_id` 목록 고정)                                                                                                                |
-| 디코딩      | temperature 0.6, top-p 0.95, 문항별 seed 42×1000+i, 생성 상한 8192 (4096은 잘라서 따로 집계)                                                               |
-| eviction    | 프롬프트 전체와 최근 생성 64칸은 지우지 않음. 예산은 생성 칸에만 적용                                                                                      |
-| 기법        | 무압축, H2O(누적 어텐션 합), Random                                                                                                                        |
-| 페널티      | 매 디코딩 스텝, 샘플링 직전 `logits[PENALTY_IDS] -= λ`                                                                                                     |
-| 페널티 토큰 | 17단어(Wait, Maybe, Hmm, Actually, Alternatively, Perhaps, But, Suppose, Or, Oh, Hold, perhaps, maybe, actually, hold, wait, check) × 앞 공백 유무 = 33 id |
-| 제외한 단어 | So, Then, Let 등 / However, verify, confirm, double, mistake                                                                                               |
-| 정답 채점   | math_verify                                                                                                                                                |
+| Rule (seed 42)                                   | Full: non-term. / acc. | H2O 128: non-term. / acc. |
+| ------------------------------------------------ | ---------------------- | ------------------------- |
+| λ=0                                              | 49 / 45                | 79 / 20                   |
+| Fixed λ=2                                        | 23 / 54                | 44 / 30                   |
+| Fixed λ=4                                        | 15 / 47                | 32 / 32                   |
+| Linear schedule (A)                              | 17 / 55                | 36 / 34                   |
+| Probability rule: cap hesitation prob. at 0.1 (C) | 20 / 52                | 36 / 32                   |
+| Only when hesitation is ranked first (B)         | 26 / 53                | 52 / 25                   |
+| Remove only low-probability hesitation (D)       | 39 / 50                | 75 / 15                   |
 
-페널티 토큰은 7B 모델 생성 데이터에서 미종료와 종료의 단어 빈도를 비교해 골랐다. 평가는 1.5B에서 했으므로, 평가 데이터에 맞춰 고른 목록이 아니다.
+## Method
 
-## 지금까지의 결과
+Let H be the 33 token ids of 17 hesitation words (with and without a leading space): Wait, Maybe, Hmm, Actually, Alternatively, Perhaps, But, Suppose, Or, Oh, Hold, perhaps, maybe, actually, hold, wait, check. Right before sampling, at every decoding step:
 
-모델 R1-Distill-Qwen-1.5B, MATH-500 중 100문항, 같은 문항끼리 짝지어 비교했다. 수치는 100문항 중 개수다.
+```
+z'_t(v) = z_t(v) − λ · 1[v ∈ H]        # logits[PENALTY_IDS] -= λ
+```
 
-**1. 미종료는 거의 전부 재추론에서 시작한다 (H1·H2)**
+The word list was chosen from a different model (R1-Distill-Qwen-7B) by comparing word frequencies of finished vs. non-terminating generations, so it was not tuned on the evaluation data.
 
-- 미종료: 무압축 49 → H2O 73~79, Random 65~81 (생성 상한 8192)
-- 미종료 중 98~100%가 망설임 토큰으로 재추론에 들어가며 시작했다. 처음부터 같은 구절 반복으로 무너진 경우는 700개 중 3개였다.
-- 분류기는 사람이 직접 판정한 30건과 "재추론으로 시작했는가" 기준 30건 모두 일치했다.
+## Setup
 
-**2. 페널티가 재추론 진입을 막고 미종료를 줄인다 (H4)**
+| Item           | Value                                                                                         |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| Model          | DeepSeek-R1-Distill-Qwen-1.5B (bf16, eager attention)                                         |
+| Data           | 100 MATH-500 problems (fixed `unique_id` list); 100 new problems for replication             |
+| Decoding       | temperature 0.6, top-p 0.95, per-problem seed 42×1000+i (seed 43 for replication), limit 8,192 |
+| Eviction       | prompt and the most recent 64 generated tokens are never evicted; the budget applies to generated tokens |
+| Methods        | Full cache, H2O (accumulated attention), Random; budgets 128 / 256 / 512                     |
+| Grading        | last `\boxed{}` scored with Math-Verify; no answer = wrong                                    |
+| Statistics     | paired comparisons on the same problems; one-sided exact McNemar test                         |
 
-| 조건 (λ=2) | 미종료  | 재추론 진입 횟수 (중앙값) | 정답률 (전체 문항 기준) |
-| ---------- | ------- | ------------------------- | ----------------------- |
-| 무압축     | 49 → 23 | 106 → 16                  | 45 → 54                 |
-| H2O 128    | 79 → 44 | 96 → 20                   | 20 → 30                 |
-| Random 128 | 81 → 58 | 112 → 20                  | 29 → 29                 |
-
-- λ=1부터 모든 조건에서 미종료가 유의하게 줄었다 (McNemar 단측 p ≤ 0.004). λ=0.5는 효과가 약했다.
-- 무압축, H2O 128, Random 128에서 λ=16까지 시험한 범위에서, 전체 문항 기준 정답률은 유의하게 낮아지지 않았다. 낮아진 곳은 Random 128의 λ=0.5(29 → 27)와 λ=1(29 → 28)뿐이다.
-
-**3. 망설임 토큰을 골라야 효과가 난다 (위약 대조)**
-
-- 빈도를 맞춘 영어 기능어 33개(and, to, this 등)에 같은 λ=2를 걸었더니 미종료는 줄지 않았다 (무압축 49 → 57, H2O 79 → 82). 재추론 진입 횟수도 그대로였다.
-
-**4. eviction이 만든 손상을 되돌리는 정도는 기법마다 다르다**
-
-- H2O: 같은 λ에서 무압축보다 미종료를 더 많이 줄였고, 무압축과의 격차를 +30에서 +17로 좁혔다 (λ=4).
-- Random: eviction 조건에서도 미종료가 줄었지만(λ=2에서 81 → 58), 줄어든 폭이 무압축과 비슷해(무압축 −26, Random −23) 격차는 그대로였다. 줄어든 몫 일부는 생각을 닫은 뒤 답을 끝내지 못하는 실패로 옮겨 갔다(답 단계 미종료 14 → 40, 그중 절반가량은 같은 답을 되풀이함, H6 분석).
-
-**5. 기법과 예산을 바꿔도 효과가 유지된다 (H5 앞 절)**
-
-![H5: 예산별 미종료](figures/fig_h5.png)
-
-| 미종료 (λ=0 → λ=1 → λ=2) | 예산 128     | 예산 256     | 예산 512     |
-| ------------------------ | ------------ | ------------ | ------------ |
-| H2O                      | 79 → 66 → 44 | 79 → 53 → 38 | 73 → 45 → 31 |
-| Random                   | 81 → 66 → 58 | 65 → 46 → 33 | 65 → 33 → 17 |
-
-- 12개 조건 모두 미종료가 유의하게 줄었다 (단측 p ≤ 0.0012). 4096에서 잘라 봐도 모두 줄었다. 무압축은 49 → 33 → 23이다.
-- 전체 문항 기준 정답률이 떨어진 조건은 Random 128, λ=1의 −1점 하나다.
-- 무압축보다 더 많이 줄어든 조건은 12개 중 9개이고, 나머지 3개는 모두 예산 128이다.
-- 자세한 표와 한계는 [`results/h5/h5_results.md`](results/h5/h5_results.md)에 있다.
-
-**알아둘 점**
-
-- 정답률은 정의에 따라 결론이 달라지는 셀이 있다. 위 수치는 전체 100문항 기준이다(답을 뽑지 못한 문항은 오답). 답이 채점된 문항만 세면 무압축 λ=4가 −10점, Random 128이 λ=0.5와 λ=1에서 −7점, λ=2에서 −4점이다. 그래서 "정답률을 떨어뜨리지 않는다"는 전체 문항 기준으로만 말한다.
-- 대부분의 결과는 seed 42에서 나왔다. seed 43으로는 예산 128의 λ=0과 λ=2만 다시 돌렸고, 미종료는 같은 방향으로 줄었다(무압축 60 → 25, H2O 128 81 → 48, Random 128 77 → 59). 다만 무압축의 λ=0 미종료가 seed 42에서 49, seed 43에서 60으로 seed에 따라 11건 차이가 난다. H5의 예산 256·512는 아직 seed 42뿐이다.
-
-## 저장소 구조
+## Repository structure
 
 ```
 waitless-kv/
-├── analysis/          분석 코드
-├── experiments/       실행 코드
-│   ├── core/          생성 엔진 (code_hash 51bd4ac1d8, 페널티 인자 포함)
-│   ├── slurm/         서버 제출 스크립트
-│   └── replay/        H3 로짓 재생
-├── results/           작은 요약 결과
-│   ├── h1/
-│   ├── h2/
-│   ├── h3/
-│   ├── h5/
-│   ├── h6/
-│   └── configs/       셀별 실행 설정
+├── analysis/       analysis scripts (read result files only)
+├── experiments/
+│   ├── core/       generation engine with eviction and penalty (code_hash 51bd4ac1d8)
+│   ├── replay/     logit replay for the margin analysis
+│   ├── slurm/      cluster submission scripts
+│   └── chain.sh    resubmits long jobs across the 4-hour limit
+├── results/        summary results (h1–h6, A–D adaptive rules, answer_cut, configs)
 ├── figures/
-└── docs/              일정
+└── docs/
+    └── hypotheses.md   full results per hypothesis (Korean)
 ```
 
-## 재현 방법
+## Reproduce
 
-생성 코드는 `experiments/core/`에 있다. 페널티를 건 셀(λ>0)과 seed 43 셀은 code_hash `51bd4ac1d8` 버전으로 만들었다. seed 42의 λ=0 기준선 7셀은 페널티 인자를 넣기 전 버전(`4ace8ce9f2`)으로 만든 것이다. 페널티 인자를 넣은 뒤 λ=0으로 다시 돌린 5문항은 생성 토큰이 이전과 모두 일치했다.
+1. Environment: Python 3.10, torch 2.5.1+cu121, transformers 4.53.3, math-verify, KVPress.
+2. Generate one condition at a time, e.g. `run_nonterm.py --tasks 42:h2o:128 --penalty_lambda 2`. Adaptive rules use `experiments/core/run_schedule.py` with `SCHEDULE=linear|margin|prob|lowprob`.
+3. Analyze with the scripts in `analysis/` (they only read result files).
 
-1. 환경: Python 3.10, torch 2.5.1+cu121, transformers 4.53.3, math-verify, KVPress 필요
-2. 생성: `run_nonterm.py --tasks 42:h2o:128 --penalty_lambda 2` 식으로 조건마다 실행. 서버 4시간 제한 때문에 `experiments/chain.sh`로 이어 돌린다.
-3. 분류: `analysis/classify.py` (토크나이저를 쓰므로 계산 노드에서 사용)
-4. 비교: `analysis/h4_penalty_compare.py`, `analysis/h5_excess_rescue.py` (결과 파일만 읽음)
+Default paths point to our research server; override them with arguments or environment variables.
 
-경로 기본값은 연구 서버 기준이라, 실행할 때 인자나 환경변수로 바꿔 준다.
+## Limitations
 
-## 일정
+One 1.5B model and one benchmark. Full-cache accuracy (45%) is below the published number because we sample once per problem with an 8,192-token limit (see the appendix of `docs/hypotheses.md`). We did not measure on-device memory or latency; the compute saving shown here is the 16–39% drop in generated tokens. Adaptive rules other than the linear schedule use one seed.
 
-12월 11일 발표까지의 일정은 [docs/milestones.md](docs/milestones.md)에 있다.
-GitHub Milestones에도 같은 단위로 만들어 두었다.
+## Related work
 
-## 관련 연구
-
-| 논문                                   | 우리와의 관계                                                                                                                                   |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Quantized Overthink (arXiv 2606.00206) | KV 양자화 하에서 같은 "못 멈춤" 실패를 망설임 토큰 페널티로 줄였다. 우리는 eviction 환경에서, 실패 유형 분석과 데이터 기반 토큰 선정까지 다룬다 |
-| NoWait (arXiv 2506.08343)              | 망설임 토큰을 강하게 막으면 distill 모델 정확도가 크게 떨어진다. 약한 페널티와 검증 어휘 제외의 근거                                            |
-| Hold Onto That Thought                 | reasoning에서 H2O 같은 어텐션 기반 eviction이 강하고, KNorm은 부작용이 크다. H2O·Random 선택의 근거                                             |
-| Random Attention                       | 무작위 eviction이 점수 기반 기법과 비슷한 경우가 많다. Random을 비교군으로 두는 근거                                                            |
-| Which Heads Matter for Reasoning?      | eviction이 reasoning 모델의 자기 검토를 특히 망가뜨린다는 배경                                                                                  |
+| Paper | Relation |
+| ----- | -------- |
+| Quantized Reasoning Models Think They Need to Think Longer (arXiv 2606.00206) | Logit penalty on overthinking words under quantization; we study KV cache eviction and analyze the failure types |
+| Fewer Tokens, Smaller Cache: ReCo (arXiv 2608.04771) | Uses a separate 30M reward estimator to drive cache compression, a reflection-token penalty and early stopping; ours uses one constant and no extra model |
+| Spend Bytes on Breadth (arXiv 2610.05685) | Reports that eviction derails reasoning and raises "wait" frequency; no decoding-time intervention |
+| NoWait (arXiv 2506.08343) | Hard-banning thinking tokens; reports accuracy drops on distilled models |
+| Suppression of Self-Affirmation Reflections (arXiv 2506.12353) | Removes low-probability "Wait"; our rule D tests this direction under eviction |
+| Hold Onto That Thought (arXiv 2512.12008) | Benchmarks KV compression on reasoning; motivates H2O as the representative score-based method |
