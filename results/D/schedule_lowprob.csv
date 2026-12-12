@@ -1,0 +1,7 @@
+cond,sched,ref_lam,seed,nonterm0,nonterm,improved,worsened,p_nonterm,acc0,acc,acc_diff,ci_lo,ci_hi,think_nonterm,answer_nonterm,mean_len,stats_matched,mean_hesitation_tokens,mean_pen_steps,mean_value_when_on,items_value_ge8
+full,lowprob,0,42,49,39,19,9,0.0436,45,50,5.0,-4.9,14.7,39,0,5409,100,113.3,256.6,0.106,0
+full,lowprob,2,42,23,39,6,22,1.0,54,50,-4.0,-14.6,6.8,39,0,5409,100,113.3,256.6,0.106,0
+full,lowprob,4,42,15,39,3,27,1.0,47,50,3.0,-7.2,13.1,39,0,5409,100,113.3,256.6,0.106,0
+h2o_b128,lowprob,0,42,79,75,8,4,0.194,20,15,-5.0,-12.2,1.9,69,6,7266,100,106.7,390.9,0.114,0
+h2o_b128,lowprob,2,42,44,75,2,33,1.0,30,15,-15.0,-22.6,-7.8,69,6,7266,100,106.7,390.9,0.114,0
+h2o_b128,lowprob,4,42,32,75,0,43,1.0,32,15,-17.0,-24.9,-9.4,69,6,7266,100,106.7,390.9,0.114,0

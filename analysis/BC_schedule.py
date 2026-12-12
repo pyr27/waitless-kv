@@ -11,6 +11,7 @@ D: 확률 0.3 미만인 망설임 토큰만 확률을 0으로 (반대 방향 대
   박예림 서버 예: RES=/data/debora1628/h2kv D0=base7 DL=results/nonterm \
                   DB=results/schedule_margin DC=results/schedule_prob DD=results/schedule_lowprob python BC_schedule.py
 출력: ../results/B/schedule_margin.csv, ../results/C/schedule_prob.csv, ../results/D/schedule_lowprob.csv (셀이 있을 때만)
+seed 43: SEED=43 D0=<seed43 λ=0 폴더> DL=<seed43 고정 λ 폴더> DC=<seed43 C 폴더> DB=none DD=none → ..._seed43.csv
 """
 import csv, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +19,7 @@ sys.path.insert(0, HERE)
 from h6_excess_mh_pooled import RES, find  # noqa: E402
 from h6_laminf import compare  # noqa: E402
 
+SEED = int(os.environ.get("SEED", 42))
 D0 = os.environ.get("D0", "nonterm")
 DL = os.environ.get("DL", "lam")
 SETS = [("B", "margin", os.environ.get("DB", "schedule_margin")),
@@ -33,7 +35,7 @@ def split_stats(ds, cells):
     out = [[] for _ in cells]
     if not os.path.exists(p):
         return out
-    keys = [[(42 * 1000 + i, r["n_gen"]) for i, r in enumerate(RS.values())] for RS in cells]
+    keys = [[(SEED * 1000 + i, r["n_gen"]) for i, r in enumerate(RS.values())] for RS in cells]
     ci = j = 0
     for x in map(json.loads, open(p)):
         k = (x["seed_arg"], x["n_gen"])
@@ -60,30 +62,31 @@ def stats_summary(m):
 def main():
     for tag, sched, ds in SETS:
         rows = []
-        conds = [c for c in ("full", "h2o_b128") if find(ds, c, 0, 42)]
+        conds = [c for c in ("full", "h2o_b128") if find(ds, c, 0, SEED)]
         for c in ("full", "h2o_b128"):
             if c not in conds:
                 print(f"[{tag}] {c}: 셀 없음 ({RES}/{ds})")
         if conds != ["full", "h2o_b128"][:len(conds)]:
             print(f"[{tag}] 무압축 셀 없이 H2O 셀만 있어 통계를 나눌 수 없음")
-        cells = [find(ds, c, 0, 42) for c in conds]
+        cells = [find(ds, c, 0, SEED) for c in conds]
         st = split_stats(ds, cells)
         for cond, RS, m in zip(conds, cells, st):
             if len(m) != len(RS):
                 print(f"[{tag}] {cond}: 통계 {len(m)}개만 짝지음 (문항 {len(RS)}개)")
             extra = dict(mean_len=round(sum(r["n_gen"] for r in RS.values()) / len(RS)), **stats_summary(m))
             for ref in (0, 2, 4):
-                R0 = find(D0, cond, 0, 42) if ref == 0 else find(DL, cond, ref, 42)
+                R0 = find(D0, cond, 0, SEED) if ref == 0 else find(DL, cond, ref, SEED)
                 if not R0:
                     print(f"[{tag}] {cond} λ={ref}: 비교 셀 없음"); continue
-                r = dict(cond=cond, sched=sched, ref_lam=ref, seed=42, **compare(R0, RS, list(RS)), **extra)
+                r = dict(cond=cond, sched=sched, ref_lam=ref, seed=SEED, **compare(R0, RS, list(RS)), **extra)
                 rows.append(r); print(r)
         if rows:
             out = os.path.join(HERE, "..", "results", tag)
             os.makedirs(out, exist_ok=True)
-            with open(os.path.join(out, f"schedule_{sched}.csv"), "w", newline="") as f:
+            name = f"schedule_{sched}.csv" if SEED == 42 else f"schedule_{sched}__seed{SEED}.csv"
+            with open(os.path.join(out, name), "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-            print(f"→ results/{tag}/schedule_{sched}.csv")
+            print(f"→ results/{tag}/{name}")
         # D 의 mean_value_when_on 은 λ 가 아니라 '지운 망설임 확률 합'이다
 
 

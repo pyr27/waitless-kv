@@ -69,6 +69,10 @@ case "${JOB:-}" in
     OUT=$H/results/schedule_prob
     RUN="SCHEDULE=prob SCH_TAU=0.1 python run_schedule.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128"
     for c in full h2o_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed42.jsonl"); done ;;
+  schedD)    # 반대 방향 대조: 확률 0.3 미만인 망설임 토큰만 지움(Self-affirmation 억제 방식), seed 42, 무압축·H2O b128
+    OUT=$H/results/schedule_lowprob
+    RUN="SCHEDULE=lowprob SCH_TAU=0.3 python run_schedule.py $COMMON --out_dir $OUT --tasks 42:full:0,42:h2o:128"
+    for c in full h2o_b128_r64; do EXPECT+=("$OUT/${STEM}__${c}__${DEC}__seed42.jsonl"); done ;;
   *) echo "[CHAIN] JOB 을 placebo | seed43 | h5 | supp | h6s43 | ban | schedA | schedB | schedC 중 하나로 주세요"; exit 1 ;;
 esac
 mkdir -p "$OUT"
