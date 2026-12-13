@@ -1,3 +1,3 @@
-cond,lam,sets,A_finished,A_n,B_finished,B_n,odds_ratio,p_one_sided
-h2o_b128,2.0,seed43,15,28,19,53,1.806,0.248829
-random_b128,2.0,seed43,10,24,11,53,2.93,0.053773
+cond,lam,sets,A_finished,A_n,B_finished,B_n,odds_ratio,p_two_sided
+h2o_b128,2.0,seed43,15,28,19,53,1.806,0.497659
+random_b128,2.0,seed43,10,24,11,53,2.93,0.107546

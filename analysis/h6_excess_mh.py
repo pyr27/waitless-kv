@@ -3,7 +3,7 @@
 A: λ0 무압축 종료 + λ0 eviction 미종료 문항
 B: λ0 무압축·λ0 eviction 모두 미종료 문항
 결과: 같은 eviction 조건 λ>0 셀의 종료 여부
-검정: Level 1~5 층화 Mantel-Haenszel (연속성 보정, 단측), 공통 오즈비
+검정: Level 1~5 층화 Mantel-Haenszel (연속성 보정, 양측), 공통 오즈비
 실행: python h6_excess_mh.py          (seed 42: results/nonterm λ0 + results/lam λ>0)
       SEED=43 python h6_excess_mh.py  (results/lam_seed43)
 """
@@ -28,11 +28,11 @@ def mh(strata):
         m1, m0, n1, n0 = a + c, b + d, a + b, c + d
         E += n1 * m1 / n; V += n1 * n0 * m1 * m0 / (n * n * (n - 1)); sa += a
     if V == 0: return float("nan"), float("nan")
-    z = (sa - E - 0.5) / math.sqrt(V)
-    return (num / den if den else float("inf")), norm_sf(z)
+    z = (abs(sa - E) - 0.5) / math.sqrt(V)  # 양측
+    return (num / den if den else float("inf")), min(1.0, 2 * norm_sf(z))
 F0 = find(BASE, "full", 0)
 lams = sorted({float(m.group(1)) for f in glob.glob(f"{LAMD}/*__lam*__seed{SEED}.jsonl") for m in [re.search(r"__lam([\d.]+)__", f)] if m})
-print(f"{'조건':<12}{'λ':>5}  {'A 끝남':>9} {'B 끝남':>9}   층별(L1..L5) A/B            MH 오즈비   단측 p")
+print(f"{'조건':<12}{'λ':>5}  {'A 끝남':>9} {'B 끝남':>9}   층별(L1..L5) A/B            MH 오즈비   양측 p")
 for cond in ("h2o_b128", "random_b128"):
     E0 = find(BASE, cond, 0)
     A = [u for u in F0 if F0[u]["finished"] and not E0[u]["finished"]]
