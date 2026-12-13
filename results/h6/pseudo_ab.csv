@@ -1,4 +1,4 @@
-direction,A_finished,A_n,B_finished,B_n,odds_ratio,p_one_sided
-ref42_tgt43,19,22,18,38,6.93,0.0073
-ref43_tgt42,10,11,20,38,15.0,0.024
-pooled,29,33,38,76,8.695,0.0004
+direction,A_finished,A_n,B_finished,B_n,odds_ratio,p_two_sided
+ref42_tgt43,19,22,18,38,6.93,0.0146
+ref43_tgt42,10,11,20,38,15.0,0.048
+pooled,29,33,38,76,8.695,0.0007

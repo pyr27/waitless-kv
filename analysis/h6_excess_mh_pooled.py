@@ -1,7 +1,7 @@
 """교수님 피드백 검정의 합산판: 문항 묶음·seed를 합쳐 A(eviction이 만든 미종료) vs B(원래 미종료) 회복률을 비교한다.
 
 h6_excess_mh.py 는 묶음 하나(pilot 100문항, seed 하나)만 본다. 이 스크립트는 여러 묶음을 합치고,
-층을 (묶음, Level 1~5)로 나눠 Mantel-Haenszel 검정(연속성 보정, 단측)을 한다.
+층을 (묶음, Level 1~5)로 나눠 Mantel-Haenszel 검정(연속성 보정, 양측)을 한다.
 
 묶음 이름 (--sets, 쉼표로 여러 개)
   pilot   : seed 42, pilot 100문항      (λ0 = results/nonterm, λ>0 = results/lam)
@@ -40,8 +40,8 @@ def mh(strata):
         m1, m0, n1, n0 = a + c, b + d, a + b, c + d
         E += n1 * m1 / n; V += n1 * n0 * m1 * m0 / (n * n * (n - 1)); sa += a
     if V == 0: return float("nan"), float("nan")
-    z = (sa - E - 0.5) / math.sqrt(V)
-    return (num / den if den else float("inf")), 0.5 * math.erfc(z / math.sqrt(2))
+    z = (abs(sa - E) - 0.5) / math.sqrt(V)  # 양측
+    return (num / den if den else float("inf")), math.erfc(z / math.sqrt(2))
 
 
 def main():
@@ -52,7 +52,7 @@ def main():
     sets = a.sets.split(",")
     rows = []
     print(f"묶음 {sets}  층 = (묶음, Level)")
-    print(f"{'조건':<12}{'λ':>5}  {'A 끝남':>10} {'B 끝남':>10}  {'오즈비':>7}  {'단측 p':>8}")
+    print(f"{'조건':<12}{'λ':>5}  {'A 끝남':>10} {'B 끝남':>10}  {'오즈비':>7}  {'양측 p':>8}")
     for cond in ("h2o_b128", "random_b128"):
         for lam in [float(x) for x in a.lams.split(",")]:
             strata, tA, tB, aA, aB, ok = [], 0, 0, 0, 0, True
@@ -72,7 +72,7 @@ def main():
             if not ok: continue
             orr, p = mh(strata)
             rows.append(dict(cond=cond, lam=lam, sets="+".join(sets), A_finished=aA, A_n=tA, B_finished=aB, B_n=tB,
-                             odds_ratio=round(orr, 3), p_one_sided=round(p, 6)))
+                             odds_ratio=round(orr, 3), p_two_sided=round(p, 6)))
             print(f"{cond:<12}{lam:>5g}  {aA:>4}/{tA:<5} {aB:>4}/{tB:<5}  {orr:>7.2f}  {p:>8.4f}")
     out = os.path.join(HERE, "..", "results", "h6", f"excess_mh_pooled__{'+'.join(sets)}.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)

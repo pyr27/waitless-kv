@@ -38,11 +38,11 @@ def main():
         allst += st
         orr, p = mh(st)
         rows.append(dict(direction=name, A_finished=sum(s[0] for s in st), A_n=len(A),
-                         B_finished=sum(s[2] for s in st), B_n=len(B), odds_ratio=round(orr, 3), p_one_sided=round(p, 4)))
+                         B_finished=sum(s[2] for s in st), B_n=len(B), odds_ratio=round(orr, 3), p_two_sided=round(p, 4)))
     orr, p = mh(allst)
     rows.append(dict(direction="pooled", A_finished=sum(r["A_finished"] for r in rows), A_n=sum(r["A_n"] for r in rows),
                      B_finished=sum(r["B_finished"] for r in rows), B_n=sum(r["B_n"] for r in rows),
-                     odds_ratio=round(orr, 3), p_one_sided=round(p, 4)))
+                     odds_ratio=round(orr, 3), p_two_sided=round(p, 4)))
     for r in rows:
         print(r)
     out = os.path.join(HERE, "..", "results", "h6", "pseudo_ab.csv")
